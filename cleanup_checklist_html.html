@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sri Lanka – Cleanup Checklist</title>
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Sinhala:wght@400;700&family=Noto+Serif+Tamil:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --maroon:#8D153A;   /* Flag maroon */
+      --gold:#FFB400;     /* Flag gold */
+      --saffron:#FF9933;  /* Flag saffron/orange */
+      --green:#0B7D3E;    /* Flag green */
+      --teal:#0f766e;     /* Coastal accent */
+      --bg:#0a0a0a;
+
+      /* Status colors */
+      --c-investigate:#2563eb; /* blue */
+      --c-indict:#d97706;      /* amber */
+      --c-arrest:#dc2626;      /* red */
+      --c-convict:#7c3aed;     /* violet */
+      --c-release:#16a34a;     /* green */
+      --c-bail:#14b8a6;         /* teal */
+      --c-remanded:#f97316;     /* orange */
+      --c-ongoing:#6b7280;      /* gray */
+      --c-arrest-sought:#eab308;/* yellow */     /* green */
+
+      --card:#0f0f14;
+      --muted:#a3a3a3;
+      --text:#f3f3f3;
+      --ring:rgba(255,255,255,.14);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--text);
+      font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, 'Noto Serif Sinhala', 'Noto Serif Tamil', Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(255,180,0,.20), transparent 60%),
+        radial-gradient(800px 500px at 100% 0%, rgba(141,21,58,.25), transparent 65%),
+        radial-gradient(900px 700px at 50% 120%, rgba(11,125,62,.20), transparent 60%),
+        #0b0b10;
+      background-attachment: fixed;
+    }
+
+    /* Subtle palm-leaf and wave motif */
+    body::after{
+      content:""; position:fixed; inset:0; pointer-events:none;
+      background-image:
+        radial-gradient(100px 20px at 10% 20%, rgba(255,153,51,.08) 20%, transparent 40%),
+        radial-gradient(120px 30px at 80% 30%, rgba(11,125,62,.07) 20%, transparent 40%),
+        radial-gradient(140px 28px at 30% 80%, rgba(255,180,0,.07) 20%, transparent 40%);
+      mix-blend-mode:screen;
+    }
+
+    .wrap{ max-width:1000px; margin: clamp(16px, 4vw, 48px) auto; padding: clamp(16px, 3vw, 32px); }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border:1px solid var(--ring);
+      border-radius:24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05);
+      overflow:hidden;
+    }
+
+    header.hero{
+      position:relative;
+      padding:32px clamp(16px, 3vw, 36px) 20px;
+      display:flex; align-items:center; gap:20px; justify-content:space-between;
+      background: linear-gradient(135deg, rgba(141,21,58,.25), rgba(255,180,0,.18) 60%, rgba(11,125,62,.20));
+      border-bottom:1px solid var(--ring);
+    }
+
+    .flag-accent{
+      width:130px; height:44px; border-radius:10px; overflow:hidden; border:1px solid rgba(255,255,255,.22);
+      box-shadow: 0 4px 16px rgba(0,0,0,.25);
+      display:grid; grid-template-columns: 1fr 1fr 2fr; grid-auto-rows:1fr;
+    }
+    .flag-accent div:nth-child(1){background:var(--saffron)}
+    .flag-accent div:nth-child(2){background:var(--green)}
+    .flag-accent div:nth-child(3){background:var(--maroon); position:relative}
+    .flag-accent div:nth-child(3)::after{
+      content:""; position:absolute; inset:6px; border:3px solid var(--gold); border-radius:6px;
+    }
+
+    .title{
+      display:flex; flex-direction:column; gap:6px;
+    }
+    .title h1{ margin:0; font-size: clamp(22px, 4vw, 36px); letter-spacing:.5px; }
+    .langs{ opacity:.9; font-size: clamp(12px, 1.8vw, 14px); color:var(--gold); font-weight:600; }
+    .subtitle{ color:var(--muted); font-size:14px }
+
+    .content{ padding: 18px clamp(16px, 3vw, 36px) 28px; }
+
+    .toolbar{
+      display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:18px;
+    }
+    .toolbar input[type="text"]{
+      flex:1; min-width: 220px;
+      background:#0c0c12; color:var(--text); border:1px solid var(--ring); border-radius:12px;
+      padding:12px 14px; outline:none; box-shadow: inset 0 1px 0 rgba(255,255,255,.03);
+    }
+    .toolbar button{
+      padding:12px 14px; border-radius:12px; border:1px solid var(--ring); background: rgba(255,255,255,.06);
+      color:var(--text); cursor:pointer; font-weight:600; letter-spacing:.2px;
+      transition: transform .08s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .toolbar button:hover{ background: rgba(255,255,255,.1); box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+    .toolbar button:active{ transform: translateY(1px); }
+
+    .people{
+      display:grid; gap:10px;
+    }
+
+    .person{
+      --accent: var(--c-investigate);
+      background: #0b0c12;
+      border:1px solid var(--ring);
+      border-radius:16px;
+      padding: 14px 14px 10px;
+      display:grid; grid-template-columns: 1fr; gap:10px;
+      box-shadow: 0 6px 22px rgba(0,0,0,.25);
+      position:relative;
+    }
+    .person::before{
+      content:""; position:absolute; left:0; top:0; bottom:0; width:6px; border-radius:16px 0 0 16px; background: var(--accent);
+    }
+
+    .row{
+      display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+
+    .name{
+      font-size: clamp(16px, 2.2vw, 18px); font-weight:700;
+    }
+    .badge{
+      font-size:12px; padding:6px 8px; border-radius:999px; border:1px solid var(--ring);
+      background: rgba(255,255,255,.04);
+    }
+    .meta{ color:var(--muted); font-size:12px; line-height:1.5; padding:0 2px 8px; }
+
+    .segmented{
+      --bg:#0e0f16; --br:12px;
+      display:flex; gap:0; border-radius: var(--br); overflow:hidden; border:1px solid var(--ring);
+      background:var(--bg);
+    }
+    .segmented input{ display:none; }
+
+    .segmented label{
+      padding: 10px 12px; font-size: 12px; text-transform: uppercase; letter-spacing:.6px;
+      color:var(--muted); cursor:pointer; position:relative; user-select:none;
+      transition: color .2s ease, background .2s ease, box-shadow .2s ease;
+      display:flex; align-items:center; gap:8px;
+    }
+    .segmented label + label{ border-left:1px solid var(--ring); }
+
+    .segmented input:checked + label{
+      color:white; font-weight:700; text-shadow: 0 0 12px rgba(255,255,255,.25);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+      box-shadow: inset 0 0 0 999px var(--seg-color, rgba(255,255,255,.06));
+    }
+
+    .segmented label .dot{ width:8px; height:8px; border-radius:50%; background: currentColor; opacity:.7 }
+
+    /* Filter & utility styles */
+    .header-right{ display:flex; align-items:flex-start; gap:12px; }
+    .filter select{
+      appearance:none; -webkit-appearance:none; -moz-appearance:none;
+      background:#0c0c12; color:var(--text); border:1px solid var(--ring);
+      border-radius:12px; padding:10px 12px; font-weight:600; cursor:pointer;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.03);
+    }
+    .filter select:hover{ background: rgba(255,255,255,.06); }
+    .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    .empty{ color:var(--muted); text-align:center; padding:24px 4px; border:1px dashed var(--ring); border-radius:12px; background:rgba(255,255,255,.02); }
+
+    /* Responsive */
+    @media (max-width: 640px){
+      .segmented label{ padding:10px 10px; font-size:11px }
+      .flag-accent{ display:none }
+      .badge{ display:none }
+    }
+
+    footer{ color:#c9c9c9; opacity:.75; font-size:12px; text-align:center; padding:16px 8px 2px }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <header class="hero">
+        <div class="title">
+          <div class="langs">ශ්‍රී ලංකා • இலங்கை • Sri Lanka</div>
+          <h1>Cleanup Checklist</h1>
+          <div class="subtitle">The status of high-profile investigations and convictions of Sri Lankan politicians.</div>
+        </div>
+        <div class="header-right">
+          <div class="flag-accent" aria-hidden="true">
+            <div></div><div></div><div></div>
+          </div>
+          <div class="filter">
+            <label for="statusFilter" class="sr-only">Filter by status</label>
+            <select id="statusFilter" aria-label="Filter by status"></select>
+          </div>
+        </div><div></div><div></div>
+        </div>
+      </header>
+
+      <div class="content">
+        <ul id="people" class="people" aria-live="polite"></ul>
+      </div>
+    </div>
+
+    <footer>Last updated: 29 Aug 2025 · Read-only statuses.</footer>
+  </div>
+
+  <script>
+    const PEOPLE = [
+      { name: 'Ven. Athuraliye Rathana Thero', status: 'remanded', detail: 'Remanded till 12 Sep 2025 (Nugegoda/Gangodawila Mags.; case filed by CCD/CID).' },
+      { name: 'Nimal Lanza', status: 'arrested', detail: 'Arrested on 29 Aug 2025 (Kochchikade Police; assault/trespass case from 2006).' },
+      { name: 'Prasanna Ranaweera', status: 'remanded', detail: 'Remanded (Kiribathgoda state-land deed/forgery case); next date 8 Sep 2025 (Mahara Mags.).' },
+      { name: 'Mahindananda Aluthgamage', status: 'convicted', detail: 'Convicted (Trial-at-Bar) on 29 May 2025 — 20 years RI in Sathosa carrom/checkers procurement case.' },
+      { name: 'Nalin Fernando', status: 'convicted', detail: 'Convicted (Trial-at-Bar) on 29 May 2025 — 25 years RI in Sathosa case.' },
+      { name: 'Ranil Wickremesinghe', status: 'bail', detail: 'Arrested 22 Aug 2025 (CID; alleged misuse of state funds) → Bail 26 Aug 2025 (Fort Mags.).' },
+      { name: 'Rajitha Senaratne', status: 'remanded', detail: 'Remanded till 9 Sep 2025 (Colombo Chief Magistrate/HC; CIABOC case re sand-mining tender).' },
+      { name: 'Keheliya Rambukwella', status: 'indicted', detail: 'Indicted (Colombo HC, 26 Jun 2025) on money-laundering charges; case ongoing.' },
+      { name: 'S. M. Chandrasena', status: 'bail', detail: 'Arrested 4 Jul 2025 (seed-corn case) → Bail 1 Aug 2025.' },
+      { name: 'Shasheendra Rajapaksa', status: 'remanded', detail: 'Arrested 6 Aug 2025 (CIABOC; compensation payments) → Further remanded till 12 Sep 2025.' },
+      { name: 'Chamara Sampath Dassanayake', status: 'bail', detail: 'Arrested 27 Mar 2025 (CIABOC; funds to foundation) → Bail 8 Apr 2025.' },
+      { name: 'Milan Jayathilake', status: 'bail', detail: 'Arrested 19 May 2025 (alleged Dompe PS land approval irregularity) → Bail same day.' },
+      { name: 'Wimal Weerawansa', status: 'investigation', detail: 'Questioned by CID 15 Aug 2025 over remarks on 2019 Easter attacks; investigation ongoing.' },
+      { name: 'Dayasiri Jayasekara', status: 'investigation', detail: 'Questioned by CID 4 & 6 Jun 2025 (alleged 323 containers/Presidential Fund issue).' },
+      { name: 'Udaya Gammanpila', status: 'investigation', detail: 'CID investigation opened 27 Aug 2025 under ICCPR Act re alleged communal-disharmony statement.' },
+      { name: 'Namal Rajapaksa', status: 'indicted', detail: 'Indicted in Colombo High Court (Krrish funds case) — indictments filed late Jan 2025; served in court Feb 2025.' },
+      { name: 'Yoshitha Rajapaksa', status: 'indicted', detail: 'Indicted (money-laundering case tied to fixed deposits); indictments served 2 Jul 2025.' }
+    ];
+
+    const STATUS = {
+      'investigation': { label:'Investigation', color:'var(--c-investigate)' },
+      'indicted':      { label:'Indicted',      color:'var(--c-indict)' },
+      'arrest':        { label:'Arrest',        color:'var(--c-arrest)' },
+      'arrested':      { label:'Arrested',      color:'var(--c-arrest)' },
+      'convicted':     { label:'Convicted',     color:'var(--c-convict)' },
+      'release':       { label:'Release',       color:'var(--c-release)' },
+      'bail':          { label:'Bail',          color:'var(--c-bail)' },
+      'remanded':      { label:'Remanded',      color:'var(--c-remanded)' },
+      'case ongoing':  { label:'Case ongoing',  color:'var(--c-ongoing)' },
+      'arrest sought': { label:'Arrest sought', color:'var(--c-arrest-sought)' }
+    };
+
+    const list = document.getElementById('people');
+    const filterEl = document.getElementById('statusFilter');
+    let currentFilter = '';
+
+    function normalize(key){ return String(key).trim().toLowerCase(); }
+
+    function personItem(entry){
+      const key = normalize(entry.status);
+      const info = STATUS[key] || { label: entry.status, color: 'var(--ring)' };
+
+      const li = document.createElement('li');
+      li.className = 'person';
+      li.style.setProperty('--accent', info.color);
+
+      const row = document.createElement('div');
+      row.className = 'row';
+
+      const nameEl = document.createElement('div');
+      nameEl.className = 'name';
+      nameEl.textContent = entry.name;
+
+      const badge = document.createElement('span');
+      badge.className = 'badge';
+      badge.textContent = info.label;
+      badge.setAttribute('role','status');
+      badge.style.borderColor = 'transparent';
+      badge.style.background = 'linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04))';
+      badge.style.boxShadow = `inset 0 0 0 999px ${info.color}22`;
+
+      row.appendChild(nameEl);
+      row.appendChild(badge);
+      li.appendChild(row);
+      if(entry.detail){
+        const meta = document.createElement('div');
+        meta.className = 'meta';
+        meta.textContent = entry.detail;
+        li.appendChild(meta);
+      }
+      return li;
+    }
+
+    function render(){
+      list.innerHTML = '';
+      const items = currentFilter ? PEOPLE.filter(p => normalize(p.status) === currentFilter) : PEOPLE;
+      if(items.length === 0){
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = 'No entries match this status.';
+        list.appendChild(empty);
+        return;
+      }
+      items.forEach(p => list.appendChild(personItem(p)));
+    }
+
+    function populateFilter(){
+      // Build options from statuses actually present in PEOPLE
+      const used = Array.from(new Set(PEOPLE.map(p => normalize(p.status))));
+      // Start with "All"
+      filterEl.appendChild(new Option('All statuses', ''));
+      // Sort by label for readability
+      used.sort((a,b)=> (STATUS[a]?.label || a).localeCompare(STATUS[b]?.label || b));
+      used.forEach(k => {
+        const label = STATUS[k]?.label || (k.charAt(0).toUpperCase()+k.slice(1));
+        filterEl.appendChild(new Option(label, k));
+      });
+    }
+
+    filterEl.addEventListener('change', (e)=>{
+      currentFilter = e.target.value;
+      const color = currentFilter ? (STATUS[currentFilter]?.color || 'var(--ring)') : 'transparent';
+      filterEl.style.boxShadow = currentFilter ? `0 0 0 2px ${color}55` : 'none';
+      render();
+    });
+
+    populateFilter();
+    render();
+  </script>
+</body>
+</html>
